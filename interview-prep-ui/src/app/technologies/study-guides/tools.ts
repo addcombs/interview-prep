@@ -5,7 +5,7 @@ export const TOOLS: Record<string, StudyGuide> = {
     overview: 'Claude is Anthropic\'s family of large language models, and Claude Code is its agentic coding tool: it reads a codebase, runs commands, edits files and tests its own changes from the terminal or an IDE. Interviewers increasingly ask how candidates use AI assistants responsibly in day-to-day engineering.',
     concepts: [
       { term: 'Agentic coding', detail: 'The model plans, uses tools (file reads, edits, shell commands, tests) and iterates on results, rather than only completing code in an editor.' },
-      { term: 'Context and instructions', detail: 'Project files such as CLAUDE.md, custom agents and templates give the model conventions to follow, which is how this app was generated consistently.' },
+      { term: 'Context and instructions', detail: 'Project files such as CLAUDE.md, custom agents and templates give the model conventions to follow, which is how these apps keep to one style.' },
       { term: 'Human review', detail: 'The developer remains responsible for design, correctness and security: reviewing diffs, running tests and understanding what ships.' },
       { term: 'Prompting well', detail: 'Clear goals, constraints, examples and acceptance criteria produce better results than vague requests.' },
     ],
@@ -40,6 +40,27 @@ export const TOOLS: Record<string, StudyGuide> = {
       'Scripts that only work on one developer\'s machine.',
     ],
     learnMore: { label: 'PowerShell documentation (Microsoft Learn)', url: 'https://learn.microsoft.com/powershell/scripting/overview' },
+  },
+  'github-actions': {
+    overview: 'GitHub Actions runs automated workflows from YAML files in a repository\'s .github/workflows folder. Events such as pushes and pull requests start jobs on GitHub-hosted or self-hosted runners, which is how most GitHub projects build, test and deploy.',
+    concepts: [
+      { term: 'Workflows, jobs and steps', detail: 'A workflow is triggered by events; it contains jobs, which run in parallel on separate runners unless one needs another, and each job runs its steps in order.' },
+      { term: 'Actions', detail: 'Reusable steps, such as actions/checkout or actions/setup-node, referenced by owner, name and version, ideally pinned to a release or commit.' },
+      { term: 'OpenID Connect', detail: 'A workflow can request a short-lived token from GitHub and exchange it for temporary AWS credentials by assuming a role that trusts only that repository and branch.' },
+      { term: 'Secrets and variables', detail: 'Secrets are encrypted and masked in logs; variables hold non-sensitive settings such as this app\'s AWS_DEPLOY_ROLE_ARN.' },
+      { term: 'Caching and artifacts', detail: 'Caches keep dependencies such as npm and Maven downloads between runs, and artifacts pass build output from one job to another.' },
+    ],
+    questions: [
+      { question: 'How do you deploy to AWS from GitHub Actions without storing access keys?', answer: 'Create an IAM role whose trust policy accepts GitHub\'s OIDC provider for a specific repository and branch, grant it only the deploy permissions, and use aws-actions/configure-aws-credentials to assume it.' },
+      { question: 'How do you make sure only tested code is deployed?', answer: 'Run the build and test jobs first and make the deploy job need them, deploy only on pushes to main, and protect the branch so changes arrive through reviewed pull requests.' },
+      { question: 'How do you speed up a slow pipeline?', answer: 'Cache dependencies, run independent jobs in parallel, skip work that a change does not affect, and keep tests fast and reliable.' },
+    ],
+    pitfalls: [
+      'Using an unpinned third-party action, which can change underneath you.',
+      'An OIDC trust policy that accepts any repository or branch.',
+      'Giving the workflow token more permissions than it needs.',
+    ],
+    learnMore: { label: 'GitHub Actions documentation', url: 'https://docs.github.com/actions' },
   },
   'aws-cli': {
     overview: 'The AWS Command Line Interface controls every AWS service from a terminal or script through one consistent command structure. It signs API requests with credentials resolved from a provider chain and outputs JSON that scripts can filter with --query.',

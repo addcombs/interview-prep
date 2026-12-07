@@ -161,6 +161,14 @@ export const TECHNOLOGY_GROUPS: TechnologyGroup[] = [
         usage: 'Issues and auto-renews one certificate for the root domain and its subdomains, shared by every app and validated through DNS records in Route 53.',
       },
       {
+        slug: 'amazon-route-53', name: 'Amazon Route 53', icon: 'alt_route', description: 'DNS hosting',
+        usage: 'Hosts the domain\'s DNS records, with alias records that point interview-prep.acombs-dev.com at CloudFront and the records that validate the shared certificate.',
+      },
+      {
+        slug: 'aws-cdk', name: 'AWS CDK', icon: 'account_tree', description: 'Infrastructure as code in TypeScript',
+        usage: 'Defines every AWS resource the app runs on in infra/, from the Cognito user pool, buckets, Lambda function and CloudFront distribution to the Route 53 records and the role GitHub Actions deploys with; scripts/provision.ps1 deploys it.',
+      },
+      {
         slug: 'amazon-cloudwatch-logs', name: 'Amazon CloudWatch Logs', icon: 'receipt_long', description: 'API logging',
         usage: 'Collects the Lambda function\'s log output, for troubleshooting the API.',
       },
@@ -172,15 +180,19 @@ export const TECHNOLOGY_GROUPS: TechnologyGroup[] = [
     technologies: [
       {
         slug: 'claude', name: 'Claude', icon: 'smart_toy', description: 'AI coding agent by Anthropic',
-        usage: 'Generated this application from the angular-app and spring-boot-app agents and templates provided by Adam Combs.',
+        usage: 'Built this app with Adam Combs, starting from the template-0 starter, and keeps it current using the angular-best-practices agent in .claude/agents.',
       },
       {
         slug: 'powershell-scripts', name: 'PowerShell scripts', icon: 'terminal', description: 'Setup, tests, start-up, and deployment',
         usage: 'scripts/start-all.ps1 installs dependencies, builds and tests both apps, then starts the API and UI; scripts/provision.ps1 sets up AWS from project.json through the CDK stack in infra/, and GitHub Actions builds, tests, and deploys each push to main; the site was created from template-0 with its scripts/new-app.ps1.',
       },
       {
+        slug: 'github-actions', name: 'GitHub Actions', icon: 'rocket_launch', description: 'Continuous integration and deployment',
+        usage: 'Builds and tests the UI, the API and the infra code on every push and pull request, then deploys each passing push to main and styles the Cognito sign-in page, signing in to AWS through OpenID Connect so no AWS keys are stored in GitHub.',
+      },
+      {
         slug: 'aws-cli', name: 'AWS CLI', icon: 'keyboard', description: 'Command-line access to AWS',
-        usage: 'Runs the AWS steps in the setup and deploy scripts, from requesting the certificate and deploying the CDK stack to uploading the UI and publishing new Lambda versions.',
+        usage: 'Runs the AWS steps in scripts/provision.ps1, such as requesting the certificate and deploying the CDK stack, and in the GitHub Actions deploy, which uploads the UI and publishes each new Lambda version.',
       },
     ],
   },

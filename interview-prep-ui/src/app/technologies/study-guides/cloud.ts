@@ -144,6 +144,47 @@ export const CLOUD: Record<string, StudyGuide> = {
     ],
     learnMore: { label: 'ACM User Guide', url: 'https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html' },
   },
+  'amazon-route-53': {
+    overview: 'Amazon Route 53 is AWS\'s DNS service. It hosts a domain\'s records in a hosted zone and answers queries from a global network of name servers, and it can also register domains and route traffic by health, latency or location.',
+    concepts: [
+      { term: 'Hosted zone', detail: 'The set of DNS records for one domain. The registrar points the domain at the zone\'s four name servers, and Route 53 answers for it from then on.' },
+      { term: 'Alias records', detail: 'A Route 53 extension that points a name straight at an AWS resource such as CloudFront. Unlike a CNAME it works at the root domain, and queries to AWS targets are free.' },
+      { term: 'Record types', detail: 'A and AAAA map names to IPv4 and IPv6 addresses, CNAME points one name at another, TXT holds verification strings, and MX routes email.' },
+      { term: 'TTL', detail: 'How long resolvers may cache an answer. Lower it before a planned change so the switch spreads quickly, then raise it again.' },
+    ],
+    questions: [
+      { question: 'Why can\'t you put a CNAME on the root domain, and how does Route 53 get around it?', answer: 'The DNS standard forbids a CNAME alongside the SOA and NS records every root domain must have. Route 53 alias records answer with the target\'s addresses directly, so the root domain can point at CloudFront.' },
+      { question: 'What happens when a browser looks up a domain name?', answer: 'It asks a recursive resolver, which, unless it has a cached answer, asks a root server, then the top-level domain\'s servers, then the domain\'s own name servers, and caches the result for the record\'s TTL.' },
+      { question: 'How does DNS validation prove you own a domain for a certificate?', answer: 'Certificate Manager gives a CNAME record to create in the domain\'s DNS. Only someone who controls the zone can add it, and leaving it in place lets the certificate renew automatically.' },
+    ],
+    pitfalls: [
+      'Deleting a certificate\'s validation record, so renewal silently fails months later.',
+      'Long TTLs that keep old answers cached during a migration.',
+      'Leaving records pointing at deleted resources, which can allow subdomain takeover.',
+    ],
+    learnMore: { label: 'Amazon Route 53 Developer Guide', url: 'https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html' },
+  },
+  'aws-cdk': {
+    overview: 'The AWS Cloud Development Kit defines cloud infrastructure in a general-purpose language such as TypeScript. A CDK app synthesizes a CloudFormation template, and CloudFormation creates, updates or rolls back the resources as one deployment.',
+    concepts: [
+      { term: 'Apps, stacks and constructs', detail: 'An app holds stacks, each deployed as one CloudFormation stack, and stacks are built from constructs: reusable components that create one or more resources.' },
+      { term: 'Construct levels', detail: 'L1 constructs map one-to-one to CloudFormation resources, L2 constructs add sensible defaults and helper methods, and L3 patterns combine several resources for a common job.' },
+      { term: 'Synth, diff and deploy', detail: 'cdk synth produces the template, cdk diff compares it with what is deployed, and cdk deploy applies the change through CloudFormation.' },
+      { term: 'Bootstrapping', detail: 'cdk bootstrap creates the bucket and roles the CDK needs in each account and region before the first deploy.' },
+      { term: 'Grants', detail: 'Methods such as bucket.grantRead(fn) write least-privilege IAM policies for you, so permissions follow the code that needs them.' },
+    ],
+    questions: [
+      { question: 'Why use the CDK instead of writing CloudFormation by hand?', answer: 'Loops, conditions, types and reusable constructs replace long, repetitive YAML, the editor catches mistakes early, and L2 constructs apply secure defaults. CloudFormation still does the deploying, so changes stay transactional.' },
+      { question: 'How do you avoid replacing a resource by accident during a refactor?', answer: 'Run cdk diff and look for replacements before deploying. Keep construct IDs stable, since the logical ID comes from them, and set a removal policy of RETAIN on stateful resources such as buckets and user pools.' },
+      { question: 'How does a CI pipeline deploy with the CDK safely?', answer: 'It assumes a role through OpenID Connect rather than using stored keys, runs the tests and cdk diff, and deploys only from the main branch. This app keeps stack changes in scripts/provision.ps1 and lets CI deploy only the code.' },
+    ],
+    pitfalls: [
+      'Renaming a construct ID, which changes the logical ID and makes CloudFormation replace the resource.',
+      'Deleting a stack that owns data, without a RETAIN removal policy on its buckets or databases.',
+      'Hard-coding account IDs and ARNs instead of passing them in or looking them up.',
+    ],
+    learnMore: { label: 'AWS CDK Developer Guide', url: 'https://docs.aws.amazon.com/cdk/v2/guide/home.html' },
+  },
   'amazon-cloudwatch-logs': {
     overview: 'Amazon CloudWatch Logs collects, stores and searches log data from AWS services and applications. Lambda sends anything written to standard output there automatically, and Logs Insights queries those logs with a purpose-built query language.',
     concepts: [

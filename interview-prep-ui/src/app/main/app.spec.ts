@@ -127,9 +127,9 @@ describe('App', () => {
         'Material Icons & Lato', 'Vitest', 'Angular CLI', 'Node.js & npm'],
       ['Java', 'Spring Boot', 'Spring Security', 'Spring Data JPA', 'Bean Validation', 'Spring Boot Actuator', 'Swagger UI',
         'JUnit & Mockito', 'Maven', 'Spring Boot DevTools', 'PostgreSQL', 'SQL migrations'],
-      ['AWS Amplify', 'Amazon Cognito', 'Neon', 'AWS Lambda', 'Amazon CloudFront', 'Amazon S3', 'AWS Certificate Manager',
-        'Amazon CloudWatch Logs'],
-      ['Claude', 'PowerShell scripts', 'AWS CLI'],
+      ['AWS Amplify', 'Amazon Cognito', 'Neon', 'AWS Lambda', 'Amazon CloudFront', 'Amazon S3', 'AWS Certificate Manager', 'Amazon Route 53',
+        'AWS CDK', 'Amazon CloudWatch Logs'],
+      ['Claude', 'PowerShell scripts', 'GitHub Actions', 'AWS CLI'],
     ];
     const visibleCards = (label: string): HTMLElement[] => Array.from(
       fixture.nativeElement.querySelectorAll(`section.card-grid[aria-label="${label} technologies"] mat-card`),
@@ -160,7 +160,7 @@ describe('App', () => {
     expect(backEnd).toHaveLength(0);
     const tools = visibleCards('Tools');
     expect(tools[0].querySelector('mat-icon.technology-icon')?.textContent?.trim()).toBe('smart_toy');
-    expect(tools[0].querySelector('mat-card-content')?.textContent).toContain('agents and templates provided by Adam Combs');
+    expect(tools[0].querySelector('mat-card-content')?.textContent).toContain('starting from the template-0 starter');
     expect(tools[1].querySelector('mat-card-content')?.textContent).toContain('scripts/start-all.ps1');
     tabs[2].click();
     fixture.detectChanges();
